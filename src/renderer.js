@@ -3,6 +3,8 @@ import "./assets/fonts/Inter-VariableFont_opsz,wght.ttf";
 import '@awesome.me/webawesome/dist/styles/webawesome.css';
 import '@awesome.me/webawesome/dist/components/dialog/dialog.js';
 import '@awesome.me/webawesome/dist/components/progress-bar/progress-bar.js';
+//import '@awesome.me/webawesome/dist/components/dropdown-item/dropdown-item.js';
+import '@awesome.me/webawesome/dist/components/dropdown/dropdown.js';
 
 const lessonBodyInput = document.getElementById('lesson-body-input');
 const importForm = document.getElementById('import-form');
@@ -12,6 +14,7 @@ const lessonTitleDisplay = document.getElementById('lesson-title-display');
 const lessonBodyDisplay = document.getElementById('lesson-body-display');
 const lessonModal = document.getElementById('lesson-modal');
 const downloadModal = document.getElementById('download-modal');
+const chatModal = document.getElementById('chat-modal');
 const lessonPage = document.getElementById('lesson-page');
 const backButton = document.getElementById('back-btn');
 const wordModal = document.getElementById('word-modal');
@@ -19,12 +22,12 @@ const wordModalCloseButton = document.getElementById('word-modal-close');
 const wordModalTitle = document.getElementById('word-modal-title');
 const wordModalDefinition = document.getElementById('word-modal-definition');
 const wordModalFamiliarity = document.getElementById('word-modal-familiarity');
-const wordModalRadio = wordModalFamiliarity.querySelectorAll("input[type='radio']");
 const wordModalNotes = document.getElementById('word-modal-notes');
 const downloadTranslationModelButton = document.getElementById('download-translation-model-btn');
 const downloadTtsModelButton = document.getElementById('download-pronunciation-model-btn');
 const libraryToolbarButton = document.getElementById('library-toolbar-btn');
 const aiModelsToolbarButton = document.getElementById('ai-models-toolbar-btn');
+const aiChatToolbarButton = document.getElementById('ai-chat-toolbar-btn');
 const ttsModelCard = document.getElementById('tts-model-card');
 const translationModelCard = document.getElementById('translation-model-card');
 const pronunciationIcon = document.getElementById('word-modal-pronunciation');
@@ -81,6 +84,7 @@ backButton.addEventListener('click', () => {
 libraryToolbarButton.addEventListener('click', () => {
   lessonPage.hidden = true;
   downloadModal.hidden = true;
+  chatModal.hidden = true;
   lessonModal.hidden = false;
   renderLessons();
 });
@@ -88,8 +92,16 @@ libraryToolbarButton.addEventListener('click', () => {
 aiModelsToolbarButton.addEventListener('click', async () => {
   lessonPage.hidden = true;
   lessonModal.hidden = true;
+  chatModal.hidden = true;
   updateInstallUi();
   downloadModal.hidden = false;
+});
+
+aiChatToolbarButton.addEventListener('click', async () => {
+  lessonPage.hidden = true;
+  lessonModal.hidden = true;
+  downloadModal.hidden = true;
+  chatModal.hidden = false;
 });
 
 const updateInstallUi = async () => {
@@ -368,12 +380,11 @@ lessonBodyDisplay.addEventListener('click', (event) => {
 wordModalFamiliarity.addEventListener('change', (event) => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || input.name !== 'familiarity') return;
-  console.log('Selected familiarity:', input.value);
   // If the input is anything besides delete, update familiarity to the new level. Otherwise confirm that the user wants to delete the word.
   if (input.value !== "delete") {
-      wordModalFamiliarity.dataset.familiarity = input.value;
+    wordModalFamiliarity.dataset.familiarity = input.value;
   } else {
-
+    
   }
   //
 });
@@ -525,3 +536,7 @@ const playBytesAsAudio = (bytesArr) => {
   source.connect(audioCtx.destination);
   source.start();
 };
+
+
+
+

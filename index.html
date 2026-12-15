@@ -18,6 +18,10 @@
                 <img src="src/assets/images/lucide--brain-cog.svg" alt="AI models">
                 <p>AI models</p>
             </li>
+            <li id="ai-chat-toolbar-btn">
+                <img src="src/assets/images/lucide--messages-square.svg" alt="AI chat">
+                <p>AI chat</p>
+            </li>
         </ul>
     </nav>
     <main>
@@ -26,6 +30,7 @@
         <include file="src/components/download.html"></include>
         <include file="src/components/lesson.html"></include>
         <include file="src/components/word.html"></include>
+        <include file="src/components/chat.html"></include>
         <wa-dialog label="Delete word dialog" id="dialog-delete" light-dismiss class="dialog-light-dismiss">
             Are you sure you want to delete this word or phrase from your tracked words, completely resetting the word or phrase's progress? 
             <wa-button id="word-dialog-delete-btn" slot="footer" variant="danger" data-dialog="close">Delete word</wa-button>

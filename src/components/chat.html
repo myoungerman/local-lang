@@ -1,0 +1,21 @@
+<section id="chat-modal" onload="logMe" hidden>
+    <p>Text here</p>
+    <div class="dropdown-submenus">
+        <wa-dropdown>
+            <wa-button appearance="filled" slot="trigger" with-caret>Audio device settings</wa-button>
+    
+            <wa-divider></wa-divider>
+    
+            <wa-dropdown-item id="audio-inputs">
+                Microphone
+            </wa-dropdown-item>
+    
+            <wa-dropdown-item id="audio-outputs">
+                Speakers
+            </wa-dropdown-item>
+        </wa-dropdown>
+    </div>
+    
+<script type="module" src="./chat.js"></script>
+
+</section>
