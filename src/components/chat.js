@@ -33,11 +33,13 @@
                         .catch((err) => {
                             console.error(`${err.name}: ${err.message}`);
                         });
+                        console.log(inputs);
                 }
             };
 
         const renderAudioDevicesList = () => {
             inputs?.forEach((el) => {
+                // change this to use insertAdjacentElement
                 audioInputs.insertAdjacentHTML('beforeend', `<wa-dropdown-item slot="submenu" type="checkbox" value="${el.deviceId}">${el.label}</wa-dropdown-item>`);
             });
             outputs.forEach((el) => {
