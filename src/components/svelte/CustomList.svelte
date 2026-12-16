@@ -7,7 +7,7 @@
     import "@awesome.me/webawesome/dist/components/icon/icon.js";
     import "@awesome.me/webawesome/dist/components/divider/divider.js";
     import "@awesome.me/webawesome/dist/components/dropdown/dropdown.js";
-    import {items} from './fake-data.js.svelte'
+    import { items } from "./fake-data.js.svelte";
     /**
      * Represents an item rendered by custom-list.
      *
@@ -70,138 +70,123 @@
         },
     };
 
-    /** Items displayed by the component. */
-    
     /** Number of items currently displayed. */
     let itemCount = $derived(items.length);
 
-    /** Items sorted according to the selected comparator. */
-    let sortedItems = $derived(
-        [...items].sort(sortOptions[sortOrder].comparator),
-    );
+    /** Currently selected partition key. */
+    let partitionKey = $derived(partitionOptions[partitionOrder].key);
 
     /** Items grouped according to the selected partitioning strategy. */
-    let partitionedItems = $derived.by(() => {
-        const comparator = sortOptions[sortOrder].comparator;
-        const partition = partitionOptions[partitionOrder];
+    let groups = $derived(
+        partitionKey
+            ? Map.groupBy(
+                  items,
+                  (item) => item.metadata?.[partitionKey] ?? "Other",
+              )
+            : new Map([["", items]]),
+    );
 
-        if (!partition.key) {
-            return [
-                {
-                    label: null,
-                    items: [...items].sort(comparator),
-                },
-            ];
-        }
-
-        const groups = Map.groupBy(
-            items,
-            (item) => item.metadata?.[partition.key] ?? "Other",
-        );
-
-        return [...groups.entries()]
+    /** Items grouped and sorted for display. */
+    let partitionedItems = $derived(
+        [...groups]
             .sort(([a], [b]) => a.localeCompare(b))
-            .map(([label, groupItems]) => ({
-                label,
-                items: [...groupItems].sort(comparator),
-            }));
-    });
+            .map(([label, group]) => ({
+                label: label || null,
+                items: [...group].sort(sortOptions[sortOrder].comparator),
+            })),
+    );
 </script>
 
 <form class="wa-stack">
-    <fieldset class="wa-cluster wa-align-items-first">
-        <wa-dropdown onwa-select={(e) => console.log(e.detail.item.value)}>
+    <fieldset class="wa-flank:start">
+        <wa-dropdown onwa-select={(e) => (listType = e.detail.item.value)}>
             <wa-button slot="trigger" with-caret>
                 List Style: {listTypes.find((type) => type.value === listType)
                     ?.label}
             </wa-button>
 
-                {#each listTypes as type}
-                    <wa-dropdown-item value={type.value}>
-                        {type.label}
-                    </wa-dropdown-item>
-                {/each}
+            {#each listTypes as type}
+                <wa-dropdown-item value={type.value}>
+                    {type.label}
+                </wa-dropdown-item>
+            {/each}
         </wa-dropdown>
-        <wa-select
-            label="Sorting order"
-            value={sortOrder}
-            onchange={(event) => (sortOrder = event.target.value)}
-        >
-            {#each Object.entries(sortOptions) as [value, option]}
-                <wa-option {value}>{option.label}</wa-option>
-            {/each}
-        </wa-select>
-        <wa-select
-            label="Partition by"
-            value={partitionOrder}
-            onchange={(event) => (partitionOrder = event.target.value)}
-        >
-            {#each Object.entries(partitionOptions) as [value, option]}
-                <wa-option {value}>{option.label}</wa-option>
-            {/each}
-        </wa-select>
+        <div class="wa-flex-row-wrap wa-gap-l">
+            <wa-select
+                label="Sorting order"
+                value={sortOrder}
+                onchange={(event) => (sortOrder = event.target.value)}
+            >
+                {#each Object.entries(sortOptions) as [value, option]}
+                    <wa-option {value}>{option.label}</wa-option>
+                {/each}
+            </wa-select>
+            <wa-select
+                label="Partition by"
+                value={partitionOrder}
+                onchange={(event) => (partitionOrder = event.target.value)}
+            >
+                {#each Object.entries(partitionOptions) as [value, option]}
+                    <wa-option {value}>{option.label}</wa-option>
+                {/each}
+            </wa-select>
+        </div>
     </fieldset>
 </form>
 
 <wa-card>
     <h2 slot="header" class="wa-heading-l">{itemCount} items</h2>
+    {#snippet renderItem(item)}
+        {#if listType === "cards"}
+            <wa-card orientation="horizontal">
+                {#if item.icon}
+                    <wa-icon slot="media" name={item.icon} class="wa-frame"
+                    ></wa-icon>
+                {/if}
+                <strong>{item.label}</strong>
+                <p>{item.description}</p>
+            </wa-card>
+        {:else if listType === "icons"}
+            <wa-icon name={item.icon || "circle"} label={item.label}></wa-icon>
+        {:else if item.url}
+            <a href={item.url} aria-disabled={item.disabled || undefined}>
+                {item.label}
+            </a>
+        {:else}
+            {item.label}
+        {/if}
+    {/snippet}
+
+    {#snippet renderGroup(group)}
+        <div>
+            {#if group.label}
+                <h3>{group.label}</h3>
+            {/if}
+
+            {#if listType === "dl"}
+                <dl>
+                    {#each group.items as item (item.id)}
+                        <dt>{item.label}</dt>
+                        <dd>{item.description}</dd>
+                    {/each}
+                </dl>
+            {:else}
+                <svelte:element
+                    this={listType === "cards" || listType === "icons"
+                        ? "ul"
+                        : listType}
+                >
+                    {#each group.items as item (item.id)}
+                        <li>{@render renderItem(item)}</li>
+                    {/each}
+                </svelte:element>
+            {/if}
+        </div>
+    {/snippet}
 
     <div class="wa-stack">
         {#each partitionedItems as group (group.label ?? "all")}
-            <div>
-                {#if group.label}
-                    <h3>{group.label}</h3>
-                {/if}
-
-                {#if listType === "dl"}
-                    <dl>
-                        {#each group.items as item (item.id)}
-                            <dt>{item.label}</dt>
-                            <dd>{item.description}</dd>
-                        {/each}
-                    </dl>
-                {:else}
-                    <svelte:element
-                        this={listType === "cards" || listType === "icons"
-                            ? "ul"
-                            : listType}
-                    >
-                        {#each group.items as item (item.id)}
-                            <li>
-                                {#if listType === "cards"}
-                                    <wa-card orientation="horizontal">
-                                        {#if item.icon}
-                                            <wa-icon
-                                                slot="media"
-                                                name={item.icon}
-                                                class="wa-frame"
-                                            ></wa-icon>
-                                        {/if}
-                                        <strong>{item.label}</strong>
-                                        <p>{item.description}</p>
-                                    </wa-card>
-                                {:else if listType === "icons"}
-                                    <wa-icon
-                                        name={item.icon || "circle"}
-                                        label={item.label}
-                                    ></wa-icon>
-                                {:else if item.url}
-                                    <a
-                                        href={item.url}
-                                        aria-disabled={item.disabled ||
-                                            undefined}
-                                    >
-                                        {item.label}
-                                    </a>
-                                {:else}
-                                    {item.label}
-                                {/if}
-                            </li>
-                        {/each}
-                    </svelte:element>
-                {/if}
-            </div>
-
+            {@render renderGroup(group)}
             <wa-divider></wa-divider>
         {/each}
     </div>
@@ -209,7 +194,4 @@
 
 <style>
     @import "@awesome.me/webawesome/dist/styles/webawesome.css";
-    wa-select {
-        /* max-width: fit-content; */
-    }
 </style>

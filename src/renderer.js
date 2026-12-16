@@ -6,7 +6,7 @@ import "./components/svelte/index.js";
 
 import "@awesome.me/webawesome/dist/components/icon/icon.js";
 import "@awesome.me/webawesome/dist/components/callout/callout.js";
-
+import "@awesome.me/webawesome/dist/components/page/page.js";
 
 // TODO: Replace the WET code with this pattern:
 const elements = Object.fromEntries(

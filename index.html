@@ -4,96 +4,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Local Lang</title>
+    <title>Local Lang - Home</title>
+    <script type="module" src="src/renderer.js"></script>
 </head>
 
 <body>
-    <nav id="toolbar" aria-label="Primary">
-        <ul>
-            <li id="library-toolbar-btn">
-                <img src="src/assets/images/lucide--library.svg" alt="Library">
-                <p>Library</p>
-            </li>
-            <li id="ai-models-toolbar-btn">
-                <img src="src/assets/images/lucide--brain-cog.svg" alt="AI models">
-                <p>AI models</p>
-            </li>
-            <li id="ai-chat-toolbar-btn">
-                <img src="src/assets/images/lucide--messages-square.svg" alt="AI chat">
-                <p>AI chat</p>
-            </li>
-        </ul>
-    </nav>
-    <main>
-        <include file="src/components/library.html"></include>
-        <include file="src/components/import-lesson.html"></include>
-        <include file="src/components/download.html"></include>
-        <include file="src/components/lesson.html"></include>
-        <include file="src/components/word.html"></include>
-        <include file="src/components/chat.html"></include>
+    <wa-page>
+        <nav slot="navigation">
+            <ul>
+                <li id="library-toolbar-btn">
+                    <img src="src/assets/images/lucide--library.svg" alt="Library">
+                    <p>Library</p>
+                </li>
+                <li id="ai-models-toolbar-btn">
+                    <img src="src/assets/images/lucide--brain-cog.svg" alt="AI models">
+                    <p>AI models</p>
+                </li>
+                <li id="ai-chat-toolbar-btn">
+                    <img src="src/assets/images/lucide--messages-square.svg" alt="AI chat">
+                    <p>AI chat</p>
+                </li>
+            </ul>
+        </nav>
+        <main>
+            <include file="src/components/library.html"></include>
+            <include file="src/components/import-lesson.html"></include>
+            <include file="src/components/download.html"></include>
+            <include file="src/components/lesson.html"></include>
+            <include file="src/components/word.html"></include>
+            <include file="src/components/chat.html"></include>
+            
+            <section class="wa-stack">
+                <h2 class="wa-visually-hidden">Custom Components</h2>
+                <test-counter></test-counter>
+                <wa-card>
+                    <h2 slot="header">Another Way to Import</h2>
+                    <div>
+                        <p class="wa-prose">
+                            This is a custom element called
+                            <code>&lt;lesson-importer&gt;</code>.
+                            It is built with
+                            <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer">Svelte</a>,
+                            a JavaScript framework for building user interfaces using
+                            component-based, reactive code.
+                            Learn more about
+                            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
+                                target="_blank" rel="noopener noreferrer">MDN custom elements</a>
+                            and
+                            <a href="https://svelte.dev/docs/svelte/custom-elements" target="_blank"
+                                rel="noopener noreferrer">Svelte custom elements</a>.
+                        </p>
+                        <lesson-importer slot="actions"></lesson-importer>
+                    </div>
+                </wa-card>
+                <wa-card>
+                    <h2>Audio Selector</h2>
+                    <audio-device-selector></audio-device-selector>
+                </wa-card>
+                <wa-card orientation="horizontal">
+                    <div class="wa-stack">
+                        <h2>Alternative Import Dialog</h2>
+                        <p class="wa-prose">
+                            This is a custom element called <code>&lt;custom-list&gt;</code>. It uses the same setup as
+                            <code>&lt;import-lesson-dialog&gt;</code>. It is like a dumbed down version of
+                            <code>&lt;wa-data-grid&gt;</code> but with singular choices for grouping and sorting.
+                            Additionally,
+                            it can &quot;list&quot; the given data in various ways, based on the level of depth needed.
+                        </p>
+                        <wa-callout slot="actions" variant="brand">
+                            <wa-frame slot="icon">
+                                <wa-icon name="circle-info"></wa-icon>
+                            </wa-frame>
+                            <strong class="wa-spacing-m wa-heading-l">Know the Difference</strong>
+                            <p class="wa-prose">
+                                Choosing plain lists versus feature-packed tables is a constant balance with the <a
+                                    href="https://lawsofux.com/choice-overload/">Paradox of Choice</a>
+                            </p>
+                            <wa-button href="https://lawsofux.com/">
+                                <wa-icon name="arrow-up-right-from-square"></wa-icon>
+                                Learn more about The Laws of UX
+                            </wa-button>
+                        </wa-callout>
+                        <custom-list></custom-list>
+                    </div>
+                </wa-card>
+            </section>
+            <wa-dialog label="Delete word dialog" id="dialog-delete" light-dismiss class="dialog-light-dismiss">
+                Are you sure you want to delete this word or phrase from your tracked words, completely resetting the
+                word
+                or phrase's progress?
+                <wa-button id="word-dialog-delete-btn" slot="footer" variant="danger" data-dialog="close">Delete
+                    word</wa-button>
+                <wa-button id="word-dialog-close-btn" slot="footer" variant="brand"
+                    data-dialog="close">Close</wa-button>
+            </wa-dialog>
+        </main>
 
-        <test-counter></test-counter>
-
-        <wa-card orientation="horizontal">
-            <h2 slot="header">Alternative Import Dialog</h2>
-            <div>
-                <p class="wa-prose">
-                    This is a custom element called
-                    <code>&lt;import-lesson-dialog&gt;</code>.
-                    It is built with
-                    <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer">Svelte</a>,
-                    a JavaScript framework for building user interfaces using
-                    component-based, reactive code.
-                    Learn more about
-                    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements"
-                        target="_blank" rel="noopener noreferrer">MDN custom elements</a>
-                    and
-                    <a href="https://svelte.dev/docs/svelte/custom-elements" target="_blank"
-                        rel="noopener noreferrer">Svelte custom elements</a>.
-                </p>
-                <lesson-importer slot="actions"></lesson-importer>
-            </div>
-        </wa-card>
-        <wa-card orientation="horizontal">
-            <div class="wa-stack">
-                <h2>Alternative Import Dialog</h2>
-                <p class="wa-prose">
-                    This is a custom element called <code>&lt;custom-list&gt;</code>. It uses the same setup as
-                    <code>&lt;import-lesson-dialog&gt;</code>. It is like a dumbed down version of
-                    <code>&lt;wa-data-grid&gt;</code> but with singular choices for grouping and sorting. Additionally,
-                    it can &quot;list&quot; the given data in various ways, based on the level of depth needed.
-                </p>
-                <wa-callout variant="brand">
-                    <wa-frame slot="icon">
-                        <wa-icon name="circle-info"></wa-icon>
-                    </wa-frame>
-
-                    <strong class="wa-spacing-m wa-heading-l">Know the Difference</strong>
-                    <p class="wa-prose">
-                        Choosing plain lists versus feature-packed tables is a constant balance with the <a
-                            href="https://lawsofux.com/choice-overload/">Paradox of Choice</a>
-                    </p>
-                </wa-callout>
-                <custom-list></custom-list>
-            </div>
-
-            <aside slot="footer">
-                Test
-            </aside>
-            <a slot="footer-actions" href="https://lawsofux.com/">Learn more about The Laws of UX</a>
-        </wa-card>
-        <wa-card>
-
-        </wa-card>
-        <wa-dialog label="Delete word dialog" id="dialog-delete" light-dismiss class="dialog-light-dismiss">
-            Are you sure you want to delete this word or phrase from your tracked words, completely resetting the word
-            or phrase's progress?
-            <wa-button id="word-dialog-delete-btn" slot="footer" variant="danger" data-dialog="close">Delete
-                word</wa-button>
-            <wa-button id="word-dialog-close-btn" slot="footer" variant="brand" data-dialog="close">Close</wa-button>
-        </wa-dialog>
-    </main>
+    </wa-page>
 </body>
-<script type="module" src="src/renderer.js"></script>
 
 </html>

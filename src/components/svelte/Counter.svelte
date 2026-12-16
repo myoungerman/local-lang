@@ -24,17 +24,21 @@
 
     <form class="wa-cluster">
         <wa-button variant="neutral" onclick={decrement}>-</wa-button>
-        <output aria-live="polite">{count}</output>
+        <output aria-live="polite">
+            <span>{count}</span>
+        </output>
         <wa-button variant="brand" onclick={increment}>+</wa-button>
     </form>
+    {#if count > 3}
+        <strong class="wa-font-size-l">THIS BIBBA REALLY TRYNA COUNT TO 100?!</strong>
+    {/if}
 
     <wa-button slot="footer" variant="text" onclick={reset}>Reset</wa-button>
 </wa-card>
 
 <style>
-    @import "@awesome.me/webawesome/dist/styles/utilities.css";
-    @import '@awesome.me/webawesome/dist/styles/themes/default.css';
-    
+    @import "@awesome.me/webawesome/dist/styles/webawesome.css";
+
     .counter {
         display: flex;
         align-items: center;
