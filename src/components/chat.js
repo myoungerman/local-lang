@@ -32,9 +32,7 @@ const listAudioDevices = () => {
         }
     };
 
-const renderAudioDevicesList = async () => {
-    await customElements.whenDefined('wa-dropdown-item');
-    console.log("rendering");
+const renderAudioDevicesList = () => {
     inputs.forEach((el) => {
         // change this to use insertAdjacentElement
         audioInputs.insertAdjacentHTML('beforeend', `<wa-dropdown-item slot="submenu" type="checkbox" value="${el.deviceId}">${el.label}</wa-dropdown-item>`);
