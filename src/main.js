@@ -298,7 +298,7 @@ const pronounceText = async (_event, text) => {
   const audio = await withContext('Generating speech', () =>
     tts(`<fr>${text}</fr>`, {
       speaker_embeddings: voiceData,
-      num_inference_steps: 25,
+      num_inference_steps: 5,
       speed: 1,
     })
   );
